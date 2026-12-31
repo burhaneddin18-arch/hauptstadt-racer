@@ -3,21 +3,28 @@
 from __future__ import annotations
 
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+# Erlaubt sowohl `python -m game.main` als auch direktes Starten (`python game/main.py`)
+if __package__ in (None, ""):
+    _ROOT = str(Path(__file__).resolve().parent.parent)
+    if _ROOT not in sys.path:
+        sys.path.insert(0, _ROOT)
 
 from ursina import Entity, Sky, Ursina, Vec3, camera, color, held_keys, time, window
 
 from server.controller_server import ControllerServer
 
-from .audio_engine import GameAudioEngine
-from .car_model import TalkingRaceCar
-from .math_challenge import generate_math_prompt
-from .settings import load_config, load_track, save_config
-from .state import SharedGameState
-from .ui_overlay import GameUIOverlay
-from .world_builder import TrackGeometry, build_track_world
+from game.audio_engine import GameAudioEngine
+from game.car_model import TalkingRaceCar
+from game.math_challenge import generate_math_prompt
+from game.settings import load_config, load_track, save_config
+from game.state import SharedGameState
+from game.ui_overlay import GameUIOverlay
+from game.world_builder import TrackGeometry, build_track_world
 
 
 @dataclass
