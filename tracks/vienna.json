@@ -1,0 +1,56 @@
+{
+  "id": "vienna",
+  "name": "Wien",
+  "country": "Österreich",
+  "description": "Entlang der Ringstraße vorbei am Stephansdom und dem Riesenrad im Prater.",
+  "sky_day": "#87ceeb",
+  "sky_sunset": "#f29e74",
+  "sky_night": "#101828",
+  "ground_color": "#7b9e6b",
+  "road_color": "#3a3d42",
+  "road_width": 15,
+  "curb_colors": ["#d32f2f", "#ffffff"],
+  "ambient_theme": "froehliche_fahrt",
+  "waypoints": [
+    [0, 0],
+    [0, 58],
+    [25, 105],
+    [80, 125],
+    [130, 95],
+    [140, 35],
+    [105, -20],
+    [50, -30],
+    [10, -20]
+  ],
+  "mountains": {
+    "enabled": true,
+    "label": "Wienerwald",
+    "distance": 240,
+    "height_min": 18,
+    "height_max": 38,
+    "color": "#4f6d4a",
+    "snow_caps": false,
+    "arc_start_deg": 0,
+    "arc_end_deg": 180,
+    "count": 14
+  },
+  "landmarks": [
+    {
+      "type": "stephansdom",
+      "name": "Stephansdom",
+      "pos": [38, 65],
+      "scale": 1.0,
+      "rotation_y": 15
+    },
+    {
+      "type": "riesenrad",
+      "name": "Riesenrad",
+      "pos": [110, 130],
+      "scale": 1.0,
+      "rotation_y": -30
+    }
+  ],
+  "building_palette": ["#f5e6c8", "#ebd4b7", "#e3d5ca", "#d6ccc2", "#f0e1c6", "#c9bba8"],
+  "tree_color": "#2f6b32",
+  "tree_trunk": "#5d4037"
+}

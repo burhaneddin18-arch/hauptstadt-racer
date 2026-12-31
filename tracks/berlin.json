@@ -1,0 +1,47 @@
+{
+  "id": "berlin",
+  "name": "Berlin",
+  "country": "Deutschland",
+  "description": "Durch das Brandenburger Tor über die Straße des 17. Juni mit Blick zum Fernsehturm.",
+  "sky_day": "#90caf9",
+  "sky_sunset": "#ef9a9a",
+  "sky_night": "#0b132b",
+  "ground_color": "#7d8f69",
+  "road_color": "#34373c",
+  "road_width": 16,
+  "curb_colors": ["#212121", "#ffca28"],
+  "ambient_theme": "turbo_rennen",
+  "waypoints": [
+    [0, 0],
+    [0, 70],
+    [18, 120],
+    [70, 135],
+    [125, 110],
+    [138, 55],
+    [105, -5],
+    [55, -28],
+    [8, -22]
+  ],
+  "mountains": {
+    "enabled": false
+  },
+  "landmarks": [
+    {
+      "type": "brandenburg_gate",
+      "name": "Brandenburger Tor",
+      "pos": [0, 35],
+      "scale": 1.0,
+      "rotation_y": 0
+    },
+    {
+      "type": "tv_tower",
+      "name": "Fernsehturm",
+      "pos": [90, 165],
+      "scale": 1.1,
+      "rotation_y": 0
+    }
+  ],
+  "building_palette": ["#cfd8dc", "#b0bec5", "#d7ccc8", "#e0e0e0", "#bcaaa4", "#90a4ae"],
+  "tree_color": "#33691e",
+  "tree_trunk": "#4e342e"
+}

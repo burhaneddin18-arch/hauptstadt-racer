@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hauptstadt-Racer Lenkrad</title>
+  <link rel="stylesheet" href="/static/controller.css" />
+</head>
+<body>
+  <div id="startOverlay" class="start-overlay">
+    <h1 style="margin:0;font-size:1.8rem;">🏎️ Hauptstadt-Racer Lenkrad</h1>
+    <p id="playerLabel" style="margin:0;color:#cbd5e1;">Samsung Note 20 als echtes Funk-Lenkrad koppeln</p>
+    <p style="margin:0;max-width:440px;color:#94a3b8;font-size:0.95rem;">
+      Halte das Handy quer: <strong>Links/Rechts drehen</strong> = Lenken ·
+      <strong>Vor/Zurück neigen</strong> = Kamera ·
+      <strong>2 Daumen</strong> = Vollgas · <strong>1 Daumen</strong> = Langsam ·
+      <strong>Mikrofon</strong> = Auto spricht!
+    </p>
+    <button id="connectBtn" class="start-btn">Verbinden &amp; Sensoren starten</button>
+    <div id="connectHint" style="font-size:0.85rem;color:#94a3b8;"></div>
+  </div>
+
+  <div class="cockpit">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="connBadge" class="badge warn">Getrennt</span>
+        <span id="nameBadge" class="badge">Spieler</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="speedBadge" class="badge">0 km/h</span>
+        <span id="lapBadge" class="badge">Runde 1</span>
+        <button id="calibBtn" class="ctrl-btn small">Geradeaus-Reset</button>
+        <button id="lightBtn" class="ctrl-btn small">💡 Licht</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Linke Seite: Bremse + Hupe + Mikrofon -->
+      <section class="zone">
+        <div class="controls-col">
+          <div class="row-2">
+            <button id="brakeBtn" class="ctrl-btn brake">🛑<br/>BREMSE</button>
+            <button id="hornBtn" class="ctrl-btn horn">📢<br/>HUPE</button>
+          </div>
+          <div class="row-2">
+            <button id="micBtn" class="ctrl-btn mic">🎤<br/>SPRECHEN</button>
+            <button id="mathBtn" class="ctrl-btn math">➕<br/>RECHNEN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mitte: Lenkrad-Visualisierung & Gas-Fläche (1 oder 2 Daumen) -->
+      <section id="gasZone" class="zone gas-zone">
+        <div id="wheelVisual" class="wheel-wrap">
+          <div class="wheel-spoke"></div>
+          <div class="wheel-center"></div>
+        </div>
+        <div id="gasLabel" style="margin-top:10px;font-size:1.15rem;font-weight:800;">
+          Daumen auflegen = GAS
+        </div>
+        <div style="font-size:0.82rem;color:#cbd5e1;">
+          1 Daumen: Halbgas · 2 Daumen: Vollgas
+        </div>
+        <div class="meter">
+          <div id="mouthMeter" class="meter-fill"></div>
+        </div>
+      </section>
+
+      <!-- Rechte Seite: Zusätzliche Gas-Fläche für bequemes 2-Daumen-Halten -->
+      <section id="gasZoneRight" class="zone gas-zone">
+        <div style="font-size:2.4rem;">⚡</div>
+        <div style="font-size:1.2rem;font-weight:800;">GAS-FELD</div>
+        <div id="sensorReadout" style="margin-top:8px;font-size:0.82rem;color:#cbd5e1;text-align:center;">
+          Lenk: 0% · Cam: 0%
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Rechenaufgaben-Modal für Turbo-Boost -->
+  <div id="mathModal" class="math-modal">
+    <div style="font-size:1rem;color:#cbd5e1;">Löse für TURBO-BOOST!</div>
+    <div id="mathQuestion" class="math-q">3 + 4 = ?</div>
+    <div id="mathChoices" class="math-choices"></div>
+    <button id="mathCloseBtn" class="ctrl-btn small" style="margin-top:8px;">Später</button>
+  </div>
+
+  <script src="/static/controller.js"></script>
+</body>
+</html>

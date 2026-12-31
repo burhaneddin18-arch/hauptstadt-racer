@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hauptstadt-Racer · Rennleitung</title>
+  <style>
+    body {
+      margin: 0; padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #f8fafc;
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    button, select, input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    button { background: #2563eb; color: #fff; cursor: pointer; }
+    button.start { background: #16a34a; }
+    button.warn { background: #d97706; }
+    button.math { background: #7c3aed; }
+    .player-row {
+      display: flex; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+  <h1>🏁 Rennleitung &amp; Eltern-Regie</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Live-Status</h3>
+      <div id="statusBox">Verbinde …</div>
+      <div id="playersBox" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>Rennen steuern</h3>
+      <button class="start" onclick="send({action:'start_race'})">▶️ Rennen starten / Neustart</button>
+      <button class="warn" onclick="send({action:'pause_race'})">⏸️ Pause / Weiter</button>
+      <label style="display:block;margin-top:12px;">Hauptstadt wählen:</label>
+      <select id="trackSel" onchange="send({action:'set_track', track_id:this.value})">
+        <option value="tehran">Teheran (Azadi- &amp; Milad-Turm)</option>
+        <option value="vienna">Wien (Stephansdom &amp; Riesenrad)</option>
+        <option value="berlin">Berlin (Brandenburger Tor)</option>
+      </select>
+      <label style="display:block;margin-top:12px;">Tageszeit:</label>
+      <select id="daySel" onchange="send({action:'set_day_time', day_time:this.value})">
+        <option value="day">Tag</option>
+        <option value="sunset">Sonnenuntergang</option>
+        <option value="night">Nacht (Scheinwerfer an)</option>
+      </select>
+      <label style="display:block;margin-top:12px;">Spieleranzahl (Splitscreen):</label>
+      <select id="playersSel" onchange="send({action:'set_players', players:Number(this.value)})">
+        <option value="1">1 Spieler</option>
+        <option value="2">2 Spieler (2 Handys)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3>Regeln &amp; Rechenaufgaben</h3>
+      <input id="ruleInput" placeholder="Regel-Nachricht ans Auto senden …" />
+      <button onclick="send({action:'send_rule', message:document.getElementById('ruleInput').value})">📣 Nachricht anzeigen</button>
+      <button class="math" onclick="send({action:'send_math', difficulty:'easy', target_player:0})">➕ Rechen-Boost (Leicht)</button>
+      <button class="math" onclick="send({action:'send_math', difficulty:'medium', target_player:0})">✖️ Rechen-Boost (Mittel)</button>
+      <button class="math" onclick="send({action:'send_math', difficulty:'hard', target_player:0})">🧠 Rechen-Boost (Schwer)</button>
+    </div>
+  </div>
+
+  <script>
+    let ws;
+    function connect() {
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      ws = new WebSocket(`${proto}//${location.host}/ws/director`);
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "status") render(msg.status);
+      };
+      ws.onclose = () => setTimeout(connect, 1500);
+    }
+    function send(payload) {
+      if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(payload));
+    }
+    function render(st) {
+      document.getElementById("statusBox").textContent =
+        `Status: ${st.race_status} · Stadt: ${st.track_id} · Runden: ${st.laps}`;
+      document.getElementById("trackSel").value = st.track_id;
+      document.getElementById("daySel").value = st.day_time;
+      document.getElementById("playersSel").value = String(st.players_count);
+      const box = document.getElementById("playersBox");
+      box.innerHTML = Object.entries(st.players || {}).map(([id, p]) =>
+        `<div class="player-row">
+          <span>${p.connected ? "🟢" : "⚪"} P${id}: ${p.name} ${p.speaking ? "🗣️" : ""}</span>
+          <span>${Math.round(p.speed_kmh)} km/h · R${p.lap} · ${p.score} Pkt</span>
+        </div>`
+      ).join("");
+    }
+    connect();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "id": "tehran",
+  "name": "Teheran",
+  "country": "Iran",
+  "description": "Start am Azadi-Turm vorbei an Platanenallee mit Blick auf den Milad-Turm und das Alborz-Gebirge.",
+  "sky_day": "#8ec5fc",
+  "sky_sunset": "#f4976c",
+  "sky_night": "#0d1b2a",
+  "ground_color": "#c2a878",
+  "road_color": "#36393f",
+  "road_width": 16,
+  "curb_colors": ["#e53935", "#f5f5f5"],
+  "ambient_theme": "teheran_groove",
+  "waypoints": [
+    [0, 0],
+    [0, 65],
+    [15, 115],
+    [60, 145],
+    [115, 130],
+    [140, 80],
+    [125, 25],
+    [95, -20],
+    [45, -35],
+    [5, -25]
+  ],
+  "mountains": {
+    "enabled": true,
+    "label": "Alborz-Gebirge",
+    "distance": 260,
+    "height_min": 45,
+    "height_max": 95,
+    "color": "#6b7b8c",
+    "snow_caps": true,
+    "arc_start_deg": -20,
+    "arc_end_deg": 200,
+    "count": 18
+  },
+  "landmarks": [
+    {
+      "type": "azadi_tower",
+      "name": "Azadi-Turm",
+      "pos": [0, 32],
+      "scale": 1.0,
+      "rotation_y": 0
+    },
+    {
+      "type": "milad_tower",
+      "name": "Milad-Turm",
+      "pos": [85, 195],
+      "scale": 1.15,
+      "rotation_y": 0
+    }
+  ],
+  "building_palette": ["#e6d8c3", "#d8c3a5", "#cfc0ad", "#bfa68a", "#e8e2d5", "#c9b39b"],
+  "tree_color": "#3e6b3a",
+  "tree_trunk": "#6d4c41"
+}

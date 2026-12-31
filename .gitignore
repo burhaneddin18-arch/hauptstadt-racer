@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Generierte lokale HTTPS-Zertifikate
+certs/
+*.pem
+*.crt
+*.key
+
+# Lokale Musik-Dateien des Benutzers (Ordner bleibt erhalten)
+music/*.mp3
+music/*.wav
+music/*.ogg
+music/*.m4a
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
