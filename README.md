@@ -31,7 +31,20 @@ Ein kinderfreundliches **3D-Rennspiel in Python** mit **sprechenden Autos** (bew
 
 ---
 
-## 🚀 Schnellstart
+## 🌟 Godot 4 Version (Realistische 3D-Grafik + QR-Code-Startbildschirm)
+
+Für **noch echtere Lichtstimmung, ACES-Tonemapping, 4K-Weichschatten, echte Scheinwerfer, PBR-Asphalt & große scannbare QR-Codes direkt auf dem Startbildschirm**:
+
+1. **Godot 4.3+** herunterladen (kostenlos): https://godotengine.org/download/
+2. **Starten:**
+   * **Windows:** Doppelklick auf **`start_godot.bat`** (startet die Handy-QR-Brücke automatisch!)
+   * **Linux:** `chmod +x start_godot.sh && ./start_godot.sh`
+   * *Oder manuell:* In Godot **`godot/project.godot`** importieren → `F5` drücken (und `python server/godot_bridge.py` starten).
+3. **Handy verbinden:** Einfach einen der **3 großen QR-Codes direkt auf dem Startbildschirm** mit dem **Samsung Note 20** scannen – sofort erscheint **„🟢 P1 Verbunden!“**!
+
+---
+
+## 🚀 Schnellstart (Python / Ursina Version)
 
 ### Linux
 ```bash

@@ -111,6 +111,20 @@ class TestCoreModules(unittest.TestCase):
         self.assertTrue(ok_game)
         self.assertTrue(ok_server)
 
+    def test_godot_project_files_present(self) -> None:
+        required = [
+            ROOT / "godot" / "project.godot",
+            ROOT / "godot" / "main.tscn",
+            ROOT / "godot" / "scripts" / "main.gd",
+            ROOT / "godot" / "scripts" / "bridge_client.gd",
+            ROOT / "godot" / "scripts" / "material_factory.gd",
+            ROOT / "godot" / "scripts" / "talking_car.gd",
+            ROOT / "godot" / "scripts" / "world_builder.gd",
+            ROOT / "server" / "godot_bridge.py",
+        ]
+        for path in required:
+            self.assertTrue(path.exists(), f"Missing Godot file: {path}")
+
 
 if __name__ == "__main__":
     unittest.main()
