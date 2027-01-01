@@ -1,0 +1,133 @@
+{
+ "name": "Wien",
+ "country": "Österreich",
+ "tagline": "Ringstraße, Stephansdom und Prater",
+ "width": 14,
+ "pts": [
+  [
+   0,
+   -40
+  ],
+  [
+   0,
+   100
+  ],
+  [
+   0,
+   240
+  ],
+  [
+   50,
+   360
+  ],
+  [
+   170,
+   410
+  ],
+  [
+   250,
+   500
+  ],
+  [
+   370,
+   540
+  ],
+  [
+   490,
+   480
+  ],
+  [
+   540,
+   360
+  ],
+  [
+   480,
+   260
+  ],
+  [
+   490,
+   140
+  ],
+  [
+   590,
+   60
+  ],
+  [
+   580,
+   -70
+  ],
+  [
+   460,
+   -130
+  ],
+  [
+   340,
+   -80
+  ],
+  [
+   250,
+   -10
+  ],
+  [
+   160,
+   -60
+  ],
+  [
+   110,
+   -160
+  ],
+  [
+   40,
+   -150
+  ]
+ ],
+ "landmarks": [
+  {
+   "model": "stephansdom",
+   "pos": [
+    95,
+    210
+   ],
+   "rot": 0,
+   "clear": 68,
+   "plaza": "cobble"
+  },
+  {
+   "model": "riesenrad",
+   "pos": [
+    400,
+    395
+   ],
+   "rot": -35,
+   "clear": 60,
+   "plaza": "grass"
+  }
+ ],
+ "mountains": "wienerwald",
+ "facades": [
+  "vie_a",
+  "vie_b",
+  "vie_c"
+ ],
+ "ground": "vie_g",
+ "floors": [
+  3,
+  4
+ ],
+ "roof": "mansard",
+ "pave": "cobble",
+ "tree": [
+  "tree_oak"
+ ],
+ "ground_tex": "grass",
+ "curb": [
+  "c62828",
+  "ffffff"
+ ],
+ "music": "music_vienna",
+ "haze": [
+  0.72,
+  0.78,
+  0.84
+ ]
+}

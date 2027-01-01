@@ -1,0 +1,137 @@
+{
+ "name": "Teheran",
+ "country": "Iran",
+ "tagline": "Vom Azadi-Turm zum Alborz-Gebirge",
+ "width": 15,
+ "pts": [
+  [
+   0,
+   -60
+  ],
+  [
+   0,
+   80
+  ],
+  [
+   0,
+   240
+  ],
+  [
+   0,
+   400
+  ],
+  [
+   60,
+   520
+  ],
+  [
+   190,
+   560
+  ],
+  [
+   300,
+   500
+  ],
+  [
+   350,
+   390
+  ],
+  [
+   450,
+   330
+  ],
+  [
+   560,
+   380
+  ],
+  [
+   680,
+   400
+  ],
+  [
+   760,
+   320
+  ],
+  [
+   740,
+   200
+  ],
+  [
+   640,
+   130
+  ],
+  [
+   520,
+   110
+  ],
+  [
+   430,
+   30
+  ],
+  [
+   400,
+   -90
+  ],
+  [
+   310,
+   -190
+  ],
+  [
+   170,
+   -210
+  ],
+  [
+   50,
+   -170
+  ]
+ ],
+ "landmarks": [
+  {
+   "model": "azadi",
+   "pos": [
+    0,
+    160
+   ],
+   "rot": 0,
+   "clear": 75,
+   "plaza": "grass"
+  },
+  {
+   "model": "milad",
+   "pos": [
+    560,
+    860
+   ],
+   "rot": 0,
+   "clear": 60
+  }
+ ],
+ "mountains": "alborz",
+ "facades": [
+  "teh_a",
+  "teh_b",
+  "teh_c"
+ ],
+ "ground": "teh_g",
+ "floors": [
+  3,
+  7
+ ],
+ "roof": "flat",
+ "pave": "paving_sand",
+ "tree": [
+  "tree_plane",
+  "tree_plane2"
+ ],
+ "ground_tex": "soil",
+ "curb": [
+  "c62828",
+  "efefef"
+ ],
+ "music": "music_tehran",
+ "haze": [
+  0.8,
+  0.76,
+  0.7
+ ]
+}
