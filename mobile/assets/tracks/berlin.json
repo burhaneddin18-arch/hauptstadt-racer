@@ -1,0 +1,138 @@
+{
+ "name": "Berlin",
+ "country": "Deutschland",
+ "tagline": "Brandenburger Tor und Fernsehturm",
+ "width": 13,
+ "pts": [
+  [
+   0,
+   -80
+  ],
+  [
+   0,
+   80
+  ],
+  [
+   0,
+   240
+  ],
+  [
+   0,
+   400
+  ],
+  [
+   30,
+   520
+  ],
+  [
+   130,
+   570
+  ],
+  [
+   250,
+   560
+  ],
+  [
+   370,
+   540
+  ],
+  [
+   430,
+   450
+  ],
+  [
+   430,
+   330
+  ],
+  [
+   520,
+   260
+  ],
+  [
+   640,
+   250
+  ],
+  [
+   700,
+   160
+  ],
+  [
+   690,
+   20
+  ],
+  [
+   600,
+   -50
+  ],
+  [
+   470,
+   -50
+  ],
+  [
+   390,
+   -130
+  ],
+  [
+   290,
+   -220
+  ],
+  [
+   150,
+   -230
+  ],
+  [
+   40,
+   -200
+  ]
+ ],
+ "landmarks": [
+  {
+   "model": "brandenburg",
+   "pos": [
+    0,
+    150
+   ],
+   "rot": 0,
+   "clear": 58,
+   "plaza": "paving_grey"
+  },
+  {
+   "model": "fernsehturm",
+   "pos": [
+    330,
+    760
+   ],
+   "rot": 0,
+   "clear": 60,
+   "plaza": "paving_grey"
+  }
+ ],
+ "mountains": "",
+ "facades": [
+  "ber_a",
+  "ber_b",
+  "ber_c"
+ ],
+ "ground": "ber_g",
+ "floors": [
+  4,
+  7
+ ],
+ "roof": "mixed",
+ "pave": "paving_grey",
+ "tree": [
+  "tree_oak",
+  "tree_plane2"
+ ],
+ "ground_tex": "grass",
+ "curb": [
+  "1c1c1c",
+  "ffca28"
+ ],
+ "music": "music_berlin",
+ "haze": [
+  0.74,
+  0.79,
+  0.84
+ ]
+}
